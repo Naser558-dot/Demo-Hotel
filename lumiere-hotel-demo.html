@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo Hotel</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #1a1a1a;
+      background: #fff;
+      direction: ltr;
+    }
+
+    /* ===== DEMO BANNER ===== */
+    .demo-banner {
+      background: #2C1E12;
+      color: #D4B896;
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 2px;
+      padding: 7px 1rem;
+      text-transform: uppercase;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 2rem;
+      border-bottom: 0.5px solid #e0ddd8;
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      color: #8B6F4E;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+    .nav-links a {
+      font-size: 14px;
+      color: #666;
+      text-decoration: none;
+      letter-spacing: 1px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #8B6F4E; }
+    .btn-book {
+      background: #8B6F4E;
+      color: #fff;
+      border: none;
+      padding: 9px 22px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: background 0.2s;
+    }
+    .btn-book:hover { background: #6D5239; }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(160deg, #2C1E12 0%, #5C3D22 50%, #8B6F4E 100%);
+      min-height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      opacity: 0.06;
+      background-image: repeating-linear-gradient(45deg, #fff 0, #fff 1px, transparent 0, transparent 50%);
+      background-size: 20px 20px;
+    }
+    .hero-content { position: relative; }
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: #D4B896;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: 52px;
+      font-weight: 300;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      letter-spacing: 2px;
+    }
+    .hero h1 span { font-style: italic; color: #D4B896; }
+    .hero p {
+      font-size: 16px;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 2.5rem;
+      max-width: 440px;
+      margin-inline: auto;
+      line-height: 1.7;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #8B6F4E;
+      color: #fff;
+      border: none;
+      padding: 13px 30px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: #6D5239; }
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 0.5px solid rgba(255,255,255,0.5);
+      padding: 13px 30px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { border-color: #D4B896; color: #D4B896; }
+
+    /* ===== BOOKING BAR ===== */
+    .booking-bar {
+      background: #fff;
+      border: 0.5px solid #e0ddd8;
+      border-radius: 12px;
+      margin: -32px 2rem 0;
+      padding: 1.5rem 2rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      position: relative;
+      z-index: 5;
+    }
+    .booking-field { flex: 1; min-width: 140px; }
+    .booking-field label {
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: #888;
+      display: block;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+    }
+    .booking-field input,
+    .booking-field select {
+      width: 100%;
+      font-size: 14px;
+      font-weight: 500;
+      background: #f8f7f5;
+      border: 0.5px solid #e0ddd8;
+      border-radius: 8px;
+      padding: 9px 12px;
+      color: #1a1a1a;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .booking-field input:focus,
+    .booking-field select:focus { border-color: #8B6F4E; }
+    .booking-divider {
+      width: 0.5px;
+      background: #e0ddd8;
+      align-self: stretch;
+      margin: 0 0.25rem;
+    }
+
+    /* ===== SECTIONS ===== */
+    .section { padding: 4rem 2rem; }
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: #8B6F4E;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+    }
+    .section-title {
+      font-size: 30px;
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+    }
+    .section-sub {
+      font-size: 15px;
+      color: #666;
+      max-width: 500px;
+      line-height: 1.7;
+    }
+
+    /* ===== ROOMS ===== */
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+    .room-card {
+      background: #fff;
+      border: 0.5px solid #e0ddd8;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .room-card:hover { border-color: #8B6F4E; transform: translateY(-2px); }
+    .room-img {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .room-img.deluxe { background: linear-gradient(135deg, #3D2B1F, #6B4A35); }
+    .room-img.suite  { background: linear-gradient(135deg, #1F2D3D, #2E4A6B); }
+    .room-img.royal  { background: linear-gradient(135deg, #2D1F3D, #4A2E6B); }
+    .room-body { padding: 1.25rem; }
+    .room-name { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+    .room-desc {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+    .room-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .room-price { font-size: 18px; font-weight: 500; color: #8B6F4E; }
+    .room-price span { font-size: 12px; color: #888; font-weight: 400; }
+    .btn-sm {
+      font-size: 12px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: transparent;
+      border: 0.5px solid #8B6F4E;
+      color: #8B6F4E;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-sm:hover { background: #8B6F4E; color: #fff; }
+
+    /* ===== AMENITIES ===== */
+    .amenities { background: #f8f7f5; }
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .amenity-card {
+      background: #fff;
+      border: 0.5px solid #e0ddd8;
+      border-radius: 12px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      transition: border-color 0.2s;
+    }
+    .amenity-card:hover { border-color: #8B6F4E; }
+    .amenity-icon {
+      font-size: 28px;
+      color: #8B6F4E;
+      margin-bottom: 0.75rem;
+    }
+    .amenity-name { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+    .amenity-desc { font-size: 12px; color: #888; }
+
+    /* ===== REVIEWS ===== */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+    .review-card {
+      background: #fff;
+      border: 0.5px solid #e0ddd8;
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .stars { color: #D4B896; font-size: 14px; margin-bottom: 0.75rem; }
+    .review-text {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+    .reviewer { display: flex; align-items: center; gap: 10px; }
+    .avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: #3D2B1F;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 500; color: #D4B896;
+      flex-shrink: 0;
+    }
+    .reviewer-name { font-size: 13px; font-weight: 500; }
+    .reviewer-loc { font-size: 12px; color: #888; }
+
+    /* ===== CTA ===== */
+    .cta-section {
+      background: linear-gradient(135deg, #2C1E12, #5C3D22);
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+    .cta-section h2 {
+      font-size: 32px;
+      font-weight: 300;
+      color: #fff;
+      margin-bottom: 0.75rem;
+      letter-spacing: 2px;
+    }
+    .cta-section p {
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 2rem;
+      font-size: 15px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #fff;
+      border-top: 0.5px solid #e0ddd8;
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo { font-size: 15px; font-weight: 500; letter-spacing: 3px; color: #8B6F4E; }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: 12px; color: #888; text-decoration: none; }
+    .footer-links a:hover { color: #8B6F4E; }
+    .footer-copy { font-size: 12px; color: #aaa; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+      nav { padding: 1rem; }
+      .nav-links { display: none; }
+      .hero h1 { font-size: 34px; }
+      .booking-bar { flex-direction: column; margin: -20px 1rem 0; }
+      .booking-divider { display: none; }
+      .section { padding: 2.5rem 1rem; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- DEMO BANNER -->
+<div class="demo-banner">⭐ This is a Demo Hotel Website — For Demonstration Purposes Only ⭐</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">DEMO</div>
+  <div class="nav-links">
+    <a href="#rooms">Rooms</a>
+    <a href="#amenities">Amenities</a>
+    <a href="#reviews">Guest Reviews</a>
+    <a href="#contact">Contact Us</a>
+  </div>
+  <button class="btn-book">Book Now</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">DEMO</div>
+    <h1>Where <span>Luxury</span><br>Meets Comfort</h1>
+    <p>An extraordinary stay experience in the heart of the city — refined design, unmatched service</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('rooms').scrollIntoView({behavior:'smooth'})">Explore Rooms</button>
+      <button class="btn-outline" onclick="document.getElementById('amenities').scrollIntoView({behavior:'smooth'})">Our Amenities</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING BAR -->
+<div class="booking-bar">
+  <div class="booking-field">
+    <label>Check-In Date</label>
+    <input type="date" />
+  </div>
+  <div class="booking-divider"></div>
+  <div class="booking-field">
+    <label>Check-Out Date</label>
+    <input type="date" />
+  </div>
+  <div class="booking-divider"></div>
+  <div class="booking-field">
+    <label>Guests</label>
+    <select>
+      <option>1 Guest</option>
+      <option>2 Guests</option>
+      <option>3 Guests</option>
+      <option>4 Guests</option>
+    </select>
+  </div>
+  <div class="booking-divider"></div>
+  <div class="booking-field">
+    <label>Room Type</label>
+    <select>
+      <option>Any Room</option>
+      <option>Deluxe Room</option>
+      <option>Grand Suite</option>
+      <option>Royal Suite</option>
+    </select>
+  </div>
+  <button class="btn-primary" style="white-space: nowrap;">Check Availability</button>
+</div>
+
+<!-- ROOMS -->
+<div class="section" id="rooms">
+  <div class="section-label">Our Rooms</div>
+  <div class="section-title">Choose Your Perfect Stay</div>
+  <div class="section-sub">Every room is designed to offer maximum comfort and refined elegance</div>
+  <div class="rooms-grid">
+
+    <div class="room-card">
+      <div class="room-img deluxe">
+        <i class="ti ti-bed" style="font-size:48px; color:#D4B896;"></i>
+      </div>
+      <div class="room-body">
+        <div class="room-name">Deluxe Room</div>
+        <div class="room-desc">A luxurious room with a stunning view, king-size bed, and a premium marble bathroom</div>
+        <div class="room-footer">
+          <div class="room-price">$180 <span>/ night</span></div>
+          <button class="btn-sm">Book</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="room-card">
+      <div class="room-img suite">
+        <i class="ti ti-building" style="font-size:48px; color:#9BBDE0;"></i>
+      </div>
+      <div class="room-body">
+        <div class="room-name">Grand Suite</div>
+        <div class="room-desc">Spacious layout with a separate living area and breathtaking panoramic views</div>
+        <div class="room-footer">
+          <div class="room-price">$320 <span>/ night</span></div>
+          <button class="btn-sm">Book</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="room-card">
+      <div class="room-img royal">
+        <i class="ti ti-crown" style="font-size:48px; color:#C9B8E0;"></i>
+      </div>
+      <div class="room-body">
+        <div class="room-name">Royal Suite</div>
+        <div class="room-desc">An unmatched luxury experience — a full floor, private jacuzzi, and personal butler service</div>
+        <div class="room-footer">
+          <div class="room-price">$650 <span>/ night</span></div>
+          <button class="btn-sm">Book</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- AMENITIES -->
+<div class="section amenities" id="amenities">
+  <div class="section-label">Amenities</div>
+  <div class="section-title">Everything You Need, All in One Place</div>
+  <div class="amenities-grid">
+    <div class="amenity-card">
+      <div class="amenity-icon"><i class="ti ti-swimming"></i></div>
+      <div class="amenity-name">Infinity Pool</div>
+      <div class="amenity-desc">Open 24 hours</div>
+    </div>
+    <div class="amenity-card">
+      <div class="amenity-icon"><i class="ti ti-tools-kitchen-2"></i></div>
+      <div class="amenity-name">5-Star Restaurant</div>
+      <div class="amenity-desc">International fine dining</div>
+    </div>
+    <div class="amenity-card">
+      <div class="amenity-icon"><i class="ti ti-massage"></i></div>
+      <div class="amenity-name">Luxury Spa</div>
+      <div class="amenity-desc">Full body renewal treatments</div>
+    </div>
+    <div class="amenity-card">
+      <div class="amenity-icon"><i class="ti ti-barbell"></i></div>
+      <div class="amenity-name">Fitness Center</div>
+      <div class="amenity-desc">State-of-the-art equipment</div>
+    </div>
+    <div class="amenity-card">
+      <div class="amenity-icon"><i class="ti ti-wifi"></i></div>
+      <div class="amenity-name">Free Wi-Fi</div>
+      <div class="amenity-desc">High-speed throughout</div>
+    </div>
+    <div class="amenity-card">
+      <div class="amenity-icon"><i class="ti ti-car"></i></div>
+      <div class="amenity-name">Valet Service</div>
+      <div class="amenity-desc">Airport transfers available</div>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<div class="section" id="reviews">
+  <div class="section-label">Guest Reviews</div>
+  <div class="section-title">What Our Guests Are Saying</div>
+  <div class="reviews-grid">
+
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <div class="review-text">An unforgettable experience. The service was exceptional and the room was even more beautiful than I expected. I will definitely be coming back!</div>
+      <div class="reviewer">
+        <div class="avatar">SA</div>
+        <div>
+          <div class="reviewer-name">Sarah Anderson</div>
+          <div class="reviewer-loc">New York, USA</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <div class="review-text">The Royal Suite was beyond anything I've experienced. The team was highly professional and the restaurant was absolutely incredible. Thank you, Demo Hotel!</div>
+      <div class="reviewer">
+        <div class="avatar">MK</div>
+        <div>
+          <div class="reviewer-name">Michael Kennedy</div>
+          <div class="reviewer-loc">London, UK</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <div class="review-text">The pool and spa were absolutely wonderful. Hands down the finest hotel I have ever stayed at. I highly recommend it to everyone!</div>
+      <div class="reviewer">
+        <div class="avatar">LE</div>
+        <div>
+          <div class="reviewer-name">Laura Evans</div>
+          <div class="reviewer-loc">Paris, France</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2>Begin Your Extraordinary Experience</h2>
+  <p>Book now and enjoy 15% off your first stay</p>
+  <button class="btn-primary">Book at a Special Rate</button>
+</div>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-logo">DEMO</div>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms & Conditions</a>
+    <a href="#">Contact Us</a>
+  </div>
+  <div class="footer-copy">© 2026 Demo Hotel. All rights reserved. — Demo Website</div>
+</footer>
+
+</body>
+</html>
